@@ -3,8 +3,8 @@
 "Hello world"
 ```
 - The root file level (a code outside of functions) is the body of the main function.
-- The result of this function is echoed to console.
-- Here the last (and only) line of code returns the string and it’s printed.
+- In this example the last (and only) line of main function returns the string.
+- The result of the main function is echoed to the console if it's convertible to string.
 
 ### Flamberg can be used as a calculator
 ```
@@ -61,7 +61,7 @@ In this example the function parameter `x`  has the unknown type. It is common f
 ### Function calling
 There are many variants of syntax for calling functions:
 ```Python
-echo (add (42 15))
+echo (add(42 15))
 echo (42 + 15)
 echo 42 + 15
 echo
