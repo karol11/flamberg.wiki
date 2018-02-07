@@ -8,7 +8,7 @@ Flamberg a programming language
 - Simple. Eight syntax elements: constant, function, dispatcher, call, termination, import, name, type.
 
 ### Topics
-- [Hello world and Basic ideas](basis)
+- [Hello world and Basic ideas](First-glance)
 - [Syntax in depth](syntax)
 - [Name resolution](names)
 - [Type inference and checking](types)
