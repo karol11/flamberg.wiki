@@ -1,19 +1,17 @@
-Flamberg a programming language:
-- Compiled to machine code.
+Flamberg a programming language
+### Features
+- Compiled to machine code. If needed - low level, otherwise - managed.
 - Modular.
-- Object-oriented, imperative and functional at the same time.
-- It has strong typing and type inference.
-- It has lightweight indentation-based syntax.
-- Its data structures are based on lexical closures.
-- It allows the low level programming.
-- Language provides automatic lifetime management but it doesn’t employ the garbage collector.
-- The language is simple. It consists of only eight syntax elements:
-    - Constant definition
-    - Function definition,
-    - Dispatcher definition (it’s the special form of function),
-    - Function call,
-    - Termination,
-    - Module import,
-    - Naming,
-    - Typing.
+- Object-oriented, imperative, functional.
+- Strong typing with global type inference.
+- Lightweight indentation-based syntax.
+- Simple. Eight syntax elements: constant, function, dispatcher, call, termination, import, name, type.
 
+### Topics
+- [Hello world and Basic ideas]()
+- [Syntax in depth]()
+- [Name resolution]()
+- [Type inference and checking]()
+- [Lifetime management and escape analysis]()
+- [Devirtualization, inline, compile-time computations, atoms elimination]()
+- [Code generation with LLVM]()
