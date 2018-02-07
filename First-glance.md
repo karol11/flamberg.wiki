@@ -61,8 +61,8 @@ In this example the function parameter `x`  has the unknown type. It is common f
 ### Function calling
 There are many variants of syntax for calling functions:
 ```Python
-echo (add(42 15))
-echo (42 + 15)
+echo(add(42 15))
+echo(42 + 15)
 echo 42 + 15
 echo
     add 42 15
