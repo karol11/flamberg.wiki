@@ -40,7 +40,7 @@ Please note, `a` and `n` are not variables - they are names associated with the 
 
 If you want the mutable value, link the name to a numerical variable, it can be done as follows:
 ```
-a = var 2 016
+a = var 2016
 a++
 ```
 
@@ -84,7 +84,7 @@ Let’s find the sum of the integer array (in the imperative style, which is in 
 data = [1 2 44 2 12]
 s = var 0
 for data: i
-    s + = i
+    s += i
 ```
 
 - The expression "[1 2 44 2 12]" is the equivalent of call to function `sequence`.
@@ -93,7 +93,7 @@ The `sequence` function takes a variable number of parameters and returns the it
 - The expression "for data: i" - is also a function call. The function `for` takes two parameters - iterable-sequence and function to be called for each element of the sequence.
 Thus, the "data" is the first parameter for function `for` and ": i" is the second parameter.
 - The expression ": i" is a declaration of an anonymous function with a parameter `i`, which indented body is presented on the following lines.
-- The expression "s + = i" is also a function call. It can be written in different way: “setAdd (s i)”. The function `setAdd` requires the first parameter of `var` type, and the second one is the value of type compatible to this var content.
+- The expression "s += i" is also a function call. It can be written in different way: “setAdd(s i)”. The function `setAdd` requires the first parameter of `var` type, and the second one is the value of type compatible to this var content.
 - "i" is name of the anonymous function parameter, in which the `for` function will pass every element of the sequence.
 - "s" is the name of a variable from the outer lexical scope.
 
