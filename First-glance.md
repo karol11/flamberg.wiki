@@ -312,4 +312,4 @@ sort = : collection
 This `sort` function applies only to collections marked with `supportsRandomAccess` tag.
 So instead of unidimensional normative type checking Flamberg type system provides multidimensional tag checking.
 
-`To be Continued...`
+[Next part](Second-glance)
