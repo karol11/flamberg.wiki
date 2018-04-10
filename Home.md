@@ -1,5 +1,5 @@
 ### Topics
-- [Hello world and Basic ideas](First-glance)
+- [Hello world and Basic ideas (functions, control flow, data structures, interfaces)](First-glance)
 - [Syntax in depth (TBD)](syntax)
 - [Name resolution (TBD)](names)
 - [Type inference and checking (TBD)](types)
