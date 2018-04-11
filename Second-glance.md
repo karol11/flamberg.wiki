@@ -4,19 +4,22 @@
 - Single-line with escapes.
 - Multiline with escapes.
 
-*Plain single-line* `'Test'` a text in single quotation marks (apostrophes). No escape sequences are allowed. The apostrophe itself can be escaped with doubling the apostrophe mark: `'Let''s test'`.
+#### Plain single-line
+`'Test'` a text in single quotation marks (apostrophes). No escape sequences allowed. The apostrophe itself can be escaped with doubling the apostrophe mark: `'Let''s test'`.
 
-*Plain multi-line*
+#### Plain multi-line
 ```
 '
    Let's test
    this
    multiline text.
 ```
-Literal starts with apostrophe and a new line. Text itself goes in next lines with indentation.
-The indentation level of the first string defines the base column position for lines of this literal. 
-Text contains all newline and white-space characters except the starting indentation white-spaces up to base column.
-For example, this code
+Literal starts with apostrophe and a new line. Text itself goes in the following lines with indentation.
+The indentation level of the first string defines the base column position for lines of this literal.
+
+All newlines and white-space characters presented in these lines are included in the literal with one exception: the starting white-spaces up to base column are not included.
+
+So for example, this code
 ```
 echo '
    <ul>
@@ -25,14 +28,20 @@ echo '
    </ul>
 ```
 ...is a C++ equivalent of `"<ul>\t<li>One\n\t<li>two\n</ul>"`.
+
 Compiler represents the new-line character as `\n` but this can be altered.
 
-*Single line with escapes* "Hello!{CR}{QUOT}{char(0x203c)}".
+#### Single line with escapes
+`"Hello!{CR}{QUOT}{char(0x203c)}"`.
 Technically speaking this is not a text literal, is is a call to a function `concatenate 'Hello!' CR QUOT char(0x203c)`.
-This function converts its parameter to strings and combines them. But if all its parameters are const values, it gets evaluated at compile time and this expression becomes the string literal.
-Open curly brace can be escaped with the empty curly fragment `{}`, quote character can be escaped with doubling. But there is a common way to include any character in such string: function `char(code)` returns const single-char string with corresponding code. And constants CR, LF, QUOT, TAB... allow to insert in ""-string the most popular codes.
+This function converts its parameters to strings and combines them. But if all its parameters are const values, it gets evaluated at compile time and this expression becomes the string literal.
 
-*Multiline with escapes*
+The open curly brace can be escaped with the empty curly fragment `{}`, quote character can be escaped with doubling `""`. 
+
+But there is another. a more common way to include any character into the double quoted string: function `char(code)` returns const single-char string with corresponding code, and constants CR, LF, QUOT, TAB... allow to insert into string the most popular codes.
+
+#### Multiline with escapes
+```
 echo "
    {TAB}<ul>
       <li>One
@@ -53,7 +62,8 @@ This is also a call to the `concatenate` function. And it is mainly used to fill
 ### Chain calls
 Single-line chain call is simply `function1(param1)(paramX)`.
 Here we just call the `function1` with `param1` and if this function returns another function, we can call it with `paramX`.
-Multiline valiant:
+
+Multiline valiant of the above:
 ```
 function1
    param1
@@ -65,7 +75,7 @@ or
 function1 param1
 .. paramX
 ```
-This is the last form of function call. If a multi line function call statement contains the term `..` in place of the function expression, its uses previous statement result as a function to call.
+The rule of thumb. If a multi line function call statement contains the term `..` in place of the function expression, its uses previous statement result as a function to call.
 
 ### Data types
 Flamberg has three groups of data types.
