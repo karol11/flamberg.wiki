@@ -1,9 +1,21 @@
 ### Topics
-- [Hello world and Basic ideas (functions, control flow, data structures, interfaces)](First-glance)
-- [More hello (chain calls, text literals, data types, ownership)](Second-glance)
-- [Syntax in depth (TBD)](syntax)
-- [Name resolution (TBD)](names)
-- [Type inference and checking (TBD)](types)
-- [Lifetime management and escape analysis (TBD)](lifetime)
-- [Devirtualization, inline, compile-time computations, atoms elimination (TBD)](optimizations)
-- [Code generation with LLVM (TBD)](codegen)
+- Introduction
+   - [Hello world and Basic ideas](First-glance)
+   - [Functions, control flow](Control-flow)
+   - [Data structures, interfaces, classes](Data-structures)
+   - [Literal consts, text literals](Consts)
+   - [All about function call](FnCall)
+   - [All about function definition](FnDef)
+   - [Data types](Types)
+   - Modules
+   - Lifetime management
+- Compiler internals
+   - Ast
+   - Lexer/Parser
+   - Name resolution
+   - Type inference and checking, template instantiation
+   - Devirtualization
+   - Const pass
+   - Inlining, Atoms elimination.
+   - Escape analysis and Lifetime analisys
+   - LLVM code generation.
