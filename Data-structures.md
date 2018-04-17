@@ -93,8 +93,8 @@ struct Person{
       : name(name), age(age)
    {}
 };
-Int main() {
-    Person<int, std::string> me(“Andrey”, 44);
+int main() {
+    Person<std::string, int> me(“Andrey”, 44);
     std::cout << me.name << std::endl;
 }
 ```
