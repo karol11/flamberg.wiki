@@ -66,7 +66,7 @@ There are 6 function calls here:
 - internally function `if` will call one of functions, passed as parameter `then` and `else`.
 
 Thus all control statements in flamberg are just functions, called with other functions as parameters.
-And you cal always create your own control statements.
+And you can always create your own control statements.
 
 ### Strings and arrays
 ```
