@@ -7,19 +7,19 @@ Person = : name age
 me = Person "Andrey" 44
 wife = Person "Katya" 44-7
 
-echo me ()
-echo wife ()
+echo me()
+echo wife()
 ```
-Person - a function that takes two parameters and returns an anonymous function with no parameters.\
-If you call this anonymous function, you’ll get a text,containing the original values `name` and `age` once passed to the `Person` function, that already ended.
+`Person` - a function that takes two parameters and returns an anonymous function with no parameters.\
+If you call this anonymous function, you’ll get a text, containing the original values `name` and `age` once passed to the `Person` function, that already ended.
 
-Flamberg allows you to do it, because all the parameters and locals of any given function that could be used after it is end, become the fields of a special context structure. This structure is stored in a memory associated with the names `me` and `wife`.
+Flamberg allows you to do it, because all the parameters and locals of any given function that could be used after its end, become the fields of a special context structure. This structure is stored in a memory associated with the names `me` and `wife`.
 Therefore, this code produces the correct result.
 
 ### Atoms
 Flamberg has a special built-in data type - `atom`.
 Atoms supports only two operations:
-constant declaration (recorded as point followed by the identifier)
+constant declaration (point `.` followed by the identifier)
 and test for equality a == b
 Example:
 ```Python
@@ -29,9 +29,8 @@ b = .anotherAtom
 if  a == .someDifferentAtom
 	: "matched"
 	: "did not match"
-
-At runtime atoms are just unique integers.
 ```
+At runtime atoms are just unique integers.
 
 ### Dispatchers
 Flamberg widely uses functions of specific form - having single parameter of type atom, and returning different results depending on its value. So there is a special lightweight syntax:
@@ -43,19 +42,19 @@ BasicColors = #
 
 echo BasicColors.green
 ```
-Where `BasicColors` is a dispatcher function matches atom against three atoms `.reg`, `.green` and `.blue` and returns a number for each atom. For the sake of simplicity atoms in dispatchers are not declared with leading dots.
+Where `BasicColors` is a dispatcher function that matches atom against three atoms `.reg`, `.green` and `.blue` and returns a number for each atom. For the sake of simplicity atoms in dispatchers are not declared with leading dots.
 The expression `BasicColors.green` is a function call equivalent to `BasicColors(.green)`.
 For reasons explained in section type system, dispatchers can be called with only const parameter.
 
-Dispatcher function A can have dot `.` followed with some dispatcher expression B. In this case any atom call that is not matched with the atoms list of the dispatcher A will be passed to the dispatcher B.
+Dispatcher function (A) can have dot selector `.` followed with some dispatcher expression (B). In this case any atom call that is not matched with the atoms list of the dispatcher A will be passed to the dispatcher B.
 ```Python
 Colors = #
-   yellow  BasicColors.red | BasicColors.green
+   yellow BasicColors.red|BasicColors.green
    purple 0xff00ff
    . BasicColors    ; <- delegation all other atoms to another dispatcher
 
 echo Colors.yellow
-echo Colors.red     ; <- returns value through delegated call
+echo Colors.red     ; <- returns value through delegated call (. BasicColors)
 ```
 
 ### Structures
@@ -104,7 +103,7 @@ Now let’s give our structure a couple of methods to make it a class.
 ```C++
 Person =: name age ##
     getDescription "Person {name} of age {age}"
-    isTeenager age > 12 && age <20
+    isTeenager age > 12 && age < 20
     isOlderThan: p
          p.age < age
 
@@ -113,7 +112,7 @@ son = Person "Anton" 6
 
 greeting =: p
    echo
-      if p.isTeenager: "yo!" : "Hello!"
+      if p.isTeenager :"yo!" :"Hello!"
       p.name
 
 for [son daughter]: p
@@ -130,7 +129,7 @@ The first two atoms - `getDescription` and `isTeenager` just return a string and
 
 Line 19 depicts such a call `son.isOlderThan(daughter)`. Here the dispatcher is called first with the atom `.isOlderThan` and then its returned result - an anonymous function `: p p.age<age` is called with the `daughter` parameter.
 
-A `greeting` function defined in the line 10 is a template. It is suitable for any interface that has `isTeenager -> bool` and `name-> string` members.
+A `greeting` function defined in the line 10 is a template. It is suitable for any interface that has `isTeenager -> bool` and `name -> string` members.
 
 So, flamberg supports OOP with very lightweight and straightforward way:
 - Closures support Encapsulation.
