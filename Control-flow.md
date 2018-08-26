@@ -48,8 +48,8 @@ The `sequence` function takes a variable number of parameters and returns the it
 Thus, the "data" is the first parameter for function `for` and ": i" is the second parameter.
 - The expression ": i" is a declaration of an anonymous function with a parameter `i`, which indented body is presented on the following lines.
 - The expression "s += i" is also a function call. It can be written in different way: “setAdd(s i)”. The function `setAdd` requires the first parameter of `var` type, and the second one is the value of type compatible to this var content.
-- "i" is name of the anonymous function parameter, in which the `for` function will pass every element of the sequence.
-- "s" is the name of a variable from the outer lexical scope.
+- "i" is a name of the parameter of the anonymous function, in which the `for` function will pass every element of the sequence.
+- "s" is the name of the variable from the outer lexical scope.
 
 This short example shows several Flamberg features
 - All control statements are just function calls receiving other function.
