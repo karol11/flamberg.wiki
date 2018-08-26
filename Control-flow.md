@@ -63,7 +63,7 @@ Do not worry about the effectiveness of the final code. The Flamberg compiler is
 
 ### More on function calling
 
-Write a function that computes the minimum of two ordered objects:
+Let's write a function that computes the minimum of two ordered objects:
 ```Python
 max =: a b
     if a > b  :a :b
@@ -106,7 +106,7 @@ parameter_name_Z statement for Z-parameter
 ```
 
 ### Chain calls
-Single-line chain call is simply `function1(param1)(paramX)`.
+Single-line chain call is simple: `function1(param1)(paramX)`.
 Here we just call the `function1` with `param1` and if this function returns another function, we can call it with `paramX`.
 
 Multiline valiant of the above:
