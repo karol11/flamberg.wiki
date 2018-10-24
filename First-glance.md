@@ -1,8 +1,9 @@
 ### Hello world.
+Whom I'm lying to. We became programmers for other phrase:
 ```Python
-"Hello world"
+"YEHI 'OR"
 ```
-- The root file level (a code outside of functions) is the body of the main function.
+- The root file level (a code outside all functions) is the body of the main function.
 - In this example the last (and only) line of main function returns the string.
 - The result of the main function is echoed to the console if it's convertible to string.
 
