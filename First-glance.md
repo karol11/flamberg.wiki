@@ -51,7 +51,7 @@ a++
 ```
 abs =: a
     if a < 0: -a
-    else: a
+    .else: a
 
 echo abs(-15)
 ```
@@ -60,11 +60,11 @@ There are three functions defined here:
 - anonymous function :-a
 - anonymous function : a
 
-There are 6 function calls here:
-- named functions `abs`, `echo`, `if`
+There are 7 function calls here:
+- named functions `abs`, `echo`, `if`, `else`
 - infix operator `<` aka function `less`
 - prefix operator `-` aka function `neg`
-- internally function `if` will call one of functions, passed as parameter `then` and `else`.
+- internally functions `if` and `else can call the anonymous functions `:-a`, and `:a` passed as parameters.
 
 Thus all control statements in flamberg are just functions, called with other functions as parameters.
 And you can always create your own control statements.
@@ -72,8 +72,8 @@ And you can always create your own control statements.
 ### Strings and arrays
 ```
 fruits = ["banana" "apple" "orange"]
-for fruits: f
-   echo "look, it's {f} other there!"
+fruits.each: f
+   echo "Look, it's {f} other there!"
 ```
 
 ### Data structures
@@ -84,5 +84,4 @@ echo "x={p.x} y={p.y}"
 ```
 
 Technically the `Point` is a function that stack frame exported as a result.
-`##` is a very simple form of interface definition
-
+`##` is a very simple form of data structures definition.
