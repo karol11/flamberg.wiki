@@ -81,28 +81,6 @@ if
    a > b
    : a
    : b
-
-if a > b:
-   a
-else:
-   b
-
-if
-    a > b
-then:
-    a
-else:
-    b
-```
-The last two variants use another version of the function call: named parameters.
-The general syntax of the function call is this:
-```
-a_function_defining_expression  parameter_1_expression parameter2 parameterN
-     parametrN + 1 statement
-     parametrN + 2 statement
-     parametrM statement
-parameter_name_X statement for X-parameter
-parameter_name_Z statement for Z-parameter
 ```
 
 ### Chain calls
@@ -113,12 +91,35 @@ Multiline valiant of the above:
 ```
 function1
    param1
-..
+.
    paramX
 ```
 or
 ```
 function1 param1
-.. paramX
+. paramX
 ```
-The rule of thumb. If a multi line function call statement contains the term `..` in place of the function expression, its uses previous statement result as a function to call.
+The rule of thumb. If a multi line function call statement contains the term `.` in place of the function expression, its uses previous statement result as a function to call.
+
+More dot calls
+
+```
+function param1
+   param2
+.name param1
+   param2
+```
+
+This construction defines a "method call": `function(param1 param2).name(param1 param2)`.
+
+More on `if`
+There is a variant of `if` function having just two parameters - the boolean `condition` and a function `then_part`. It returns `maybe(t)` object, that hold either result of `then_part` or a special `nothing_value`.
+the `maybe(t)` type has an `else` method that accepts a function `else_part` and returns either the value packed in `maybe(T)` or the result of `else_part`. Combining these two calls we can have another form of `if-then-else` statement:
+```
+if a > b:
+   a
+.else:
+   b
+```
+
+Which is equivalent to `if(a>b :a).else("b)`.
