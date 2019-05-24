@@ -27,7 +27,7 @@ echo '
       <li>two
    </ul>
 ```
-...is a C++ equivalent of `"<ul>\t<li>One\n\t<li>two\n</ul>"`.
+...is a C++ equivalent of `"<ul>\n\t<li>One\n\t<li>two\n</ul>"`.
 
 Compiler represents the new-line character as `\n` but this can be altered.
 
